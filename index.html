@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Little Life — Mein Lebensspiel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game">
+    <header class="topbar">
+      <button class="profile" id="profileBtn" aria-label="Profil">
+        <div class="avatar-mini">🧑🏻</div><div><strong id="topName">Mia</strong><small>Level <span id="level">7</span></small></div>
+      </button>
+      <div class="resources">
+        <button class="resource"><span class="coin">●</span><b id="coins">4.280</b></button>
+        <button class="resource purple"><span>◆</span><b id="gems">86</b></button>
+        <button class="resource energy"><span>⚡</span><b id="energy">38/50</b></button>
+      </div>
+    </header>
+
+    <section class="world" id="world">
+      <div class="sky-glow"></div>
+      <div class="lot">
+        <div class="house">
+          <div class="roof"></div><div class="chimney"></div>
+          <div class="wall"><div class="window w1"><i></i></div><div class="door"><div class="knob"></div></div><div class="window w2"><i></i></div></div>
+          <div class="porch"><div class="step s1"></div><div class="step s2"></div></div>
+        </div>
+        <div class="tree t1"><div class="trunk"></div><div class="crown"></div></div>
+        <div class="tree t2"><div class="trunk"></div><div class="crown"></div></div>
+        <div class="mailbox"><div class="post"></div><div class="box">✉</div></div>
+        <div class="fence"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="path"></div>
+        <div class="character" id="character" data-action="idle"><div class="shadow"></div><div class="hair"></div><div class="head"><div class="eye l"></div><div class="eye r"></div><div class="smile"></div></div><div class="body"></div><div class="arm al"></div><div class="arm ar"></div><div class="leg ll"></div><div class="leg rl"></div></div>
+        <div class="bubble" id="bubble"><div class="bubble-icon">🛋️</div><span>Entspannen</span></div>
+      </div>
+    </section>
+
+    <aside class="side-actions">
+      <button class="round" id="cameraBtn" aria-label="Foto"><span>▣</span></button>
+      <button class="round notification" id="homeBtn" aria-label="Wohnung"><span>⌂</span><i>3</i></button>
+    </aside>
+
+    <nav class="bottom-bar">
+      <button class="nav-btn active" data-panel="leben"><div class="nav-icon">☀️</div><span>Mein Leben</span></button>
+      <button class="nav-btn" data-panel="build"><div class="nav-icon">🏠</div><span>Bauen</span></button>
+      <button class="nav-btn" data-panel="shop"><div class="nav-icon">🛍️</div><span>Shop</span></button>
+      <button class="nav-btn" data-panel="social"><div class="nav-icon">👥</div><span>Soziales</span></button>
+      <button class="nav-btn" data-panel="more"><div class="nav-icon">≡</div><span>Mehr</span></button>
+    </nav>
+
+    <section class="panel" id="panel">
+      <div class="panel-head"><h2 id="panelTitle">Mein Leben</h2><button id="closePanel">×</button></div>
+      <div class="panel-content" id="panelContent"></div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
