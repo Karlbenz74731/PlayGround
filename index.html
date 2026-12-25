@@ -3,60 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <title>Little Life — Mein Lebensspiel</title>
+  <title>Mein Leben 4 Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main id="game">
-    <header class="topbar">
-      <button class="profile" id="profileBtn" aria-label="Profil">
-        <div class="avatar-mini">🧑🏻</div><div><strong id="topName">Mia</strong><small>Level <span id="level">7</span></small></div>
-      </button>
-      <div class="resources">
-        <button class="resource"><span class="coin">●</span><b id="coins">4.280</b></button>
-        <button class="resource purple"><span>◆</span><b id="gems">86</b></button>
-        <button class="resource energy"><span>⚡</span><b id="energy">38/50</b></button>
+  <div id="app">
+    <header class="hud-top">
+      <div class="brand">
+        <div class="plumbob" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 1 L20 12 L12 23 L4 12 Z" fill="#7CFF5B" stroke="#2f8a2a" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Mein Leben <span>4 Mobile</span></div>
+          <div class="brand-sub" id="worldLabel">Welt: Sonnenhügel</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="simoleon">§ <b id="money">20.000</b></div>
+        <button class="icon-pill" id="saveBtn" title="Speichern">💾</button>
       </div>
     </header>
 
-    <section class="world" id="world">
-      <div class="sky-glow"></div>
-      <div class="lot">
-        <div class="house">
-          <div class="roof"></div><div class="chimney"></div>
-          <div class="wall"><div class="window w1"><i></i></div><div class="door"><div class="knob"></div></div><div class="window w2"><i></i></div></div>
-          <div class="porch"><div class="step s1"></div><div class="step s2"></div></div>
+    <div class="mode-bar">
+      <button class="mode-btn active" data-mode="live">Live</button>
+      <button class="mode-btn" data-mode="build">Bauen</button>
+      <button class="mode-btn" data-mode="cas">Erstellen (CAS)</button>
+      <button class="mode-btn" data-mode="gallery">Galerie</button>
+      <button class="mode-btn" data-mode="worlds">Welten</button>
+    </div>
+
+    <main class="stage-wrap">
+      <div id="stage">
+        <canvas id="gameCanvas"></canvas>
+        <div class="stage-overlay">
+          <div class="lot-badge" id="lotBadge">Grundstück: Startchalet · 20x15</div>
+          <div class="time-pill"><span id="timeText">Mo 08:00</span> <button id="speedBtn" class="speed">▶▶</button></div>
         </div>
-        <div class="tree t1"><div class="trunk"></div><div class="crown"></div></div>
-        <div class="tree t2"><div class="trunk"></div><div class="crown"></div></div>
-        <div class="mailbox"><div class="post"></div><div class="box">✉</div></div>
-        <div class="fence"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="path"></div>
-        <div class="character" id="character" data-action="idle"><div class="shadow"></div><div class="hair"></div><div class="head"><div class="eye l"></div><div class="eye r"></div><div class="smile"></div></div><div class="body"></div><div class="arm al"></div><div class="arm ar"></div><div class="leg ll"></div><div class="leg rl"></div></div>
-        <div class="bubble" id="bubble"><div class="bubble-icon">🛋️</div><span>Entspannen</span></div>
+        <div class="toast" id="toast"></div>
       </div>
-    </section>
 
-    <aside class="side-actions">
-      <button class="round" id="cameraBtn" aria-label="Foto"><span>▣</span></button>
-      <button class="round notification" id="homeBtn" aria-label="Wohnung"><span>⌂</span><i>3</i></button>
-    </aside>
+      <aside class="side-panel" id="sidePanel">
+        <div class="sim-card">
+          <div class="sim-portrait" id="portrait">🙂</div>
+          <div class="sim-meta">
+            <div class="sim-name" id="simName">Lina Sommer</div>
+            <div class="sim-mood" id="simMood">Gut gelaunt</div>
+          </div>
+        </div>
+        <div class="needs" id="needs"></div>
+        <div class="aspiration">
+          <div class="asp-row"><span>Wunsch</span><small id="wishText">Iss etwas Leckeres</small></div>
+          <div class="asp-bar"><div class="asp-fill" id="wishFill" style="width:35%"></div></div>
+        </div>
+      </aside>
+    </main>
 
-    <nav class="bottom-bar">
-      <button class="nav-btn active" data-panel="leben"><div class="nav-icon">☀️</div><span>Mein Leben</span></button>
-      <button class="nav-btn" data-panel="build"><div class="nav-icon">🏠</div><span>Bauen</span></button>
-      <button class="nav-btn" data-panel="shop"><div class="nav-icon">🛍️</div><span>Shop</span></button>
-      <button class="nav-btn" data-panel="social"><div class="nav-icon">👥</div><span>Soziales</span></button>
-      <button class="nav-btn" data-panel="more"><div class="nav-icon">≡</div><span>Mehr</span></button>
-    </nav>
-
-    <section class="panel" id="panel">
-      <div class="panel-head"><h2 id="panelTitle">Mein Leben</h2><button id="closePanel">×</button></div>
-      <div class="panel-content" id="panelContent"></div>
-    </section>
-
-    <div class="toast" id="toast"></div>
-  </main>
-  <script src="app.js"></script>
+    <section class="bottom-panel" id="bottomPanel"></section>
+  </div>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
